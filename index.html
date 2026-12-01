@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241936">
+  <title>Botrix Spooky Shop 🎃</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#302044;--cream:#fff6e8;--orange:#ff914d;--purple:#39265d;--muted:#81738e}
+    *{box-sizing:border-box}
+    body{min-height:100vh;min-height:100svh;margin:0;padding:34px 18px;display:grid;place-items:center;position:relative;isolation:isolate;overflow-x:hidden;color:var(--cream);background:radial-gradient(ellipse at 15% 15%,#7451a555,transparent 34%),radial-gradient(ellipse at 88% 78%,#ff844a28,transparent 30%),linear-gradient(145deg,#30214c,#211936 48%,#171126);font-family:"Cairo",sans-serif}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.4;background-image:radial-gradient(circle,#fff1c9 1px,transparent 1.8px),radial-gradient(circle,#d5bdff 1px,transparent 1.8px);background-size:83px 83px,127px 127px;background-position:8px 17px,43px 69px}
+    .moon{position:fixed;z-index:-1;top:7%;right:10%;width:116px;aspect-ratio:1;border-radius:50%;background:#fff0bd;box-shadow:0 0 55px #ffe6a644}
+    .moon:after{content:"";position:absolute;width:105px;height:105px;top:-12px;right:-28px;border-radius:50%;background:#30214c}
+    .scene{position:fixed;z-index:-1;pointer-events:none;user-select:none;filter:drop-shadow(0 8px 12px #0c071f33);animation:bob 4.5s ease-in-out infinite}
+    .bat{top:16%;left:13%;font-size:clamp(30px,5vw,52px)}.pumpkin{right:9%;bottom:12%;font-size:clamp(38px,6vw,66px);animation-delay:-2s}.star{left:13%;bottom:17%;font-size:30px;color:#ffe49b}
+    .page{width:min(100%,570px);position:relative;margin:auto}
+    .top-label{width:fit-content;margin:0 auto 16px;padding:7px 17px;display:flex;align-items:center;gap:9px;direction:ltr;border:1px solid #fff6e840;border-radius:999px;background:#ffffff14;color:#ffe5b8;font:600 12px "Fredoka",sans-serif;letter-spacing:1.8px;backdrop-filter:blur(8px)}
+    .dot{width:7px;height:7px;border-radius:50%;background:#a9edc7;box-shadow:0 0 10px #a9edc7}
+    .card{position:relative;padding:53px 42px 31px;overflow:visible;text-align:center;color:var(--ink);background:radial-gradient(circle at 9% 13%,#ffbc6938,transparent 24%),linear-gradient(145deg,#fffaf0,var(--cream));border:3px solid #211936;border-radius:32px;box-shadow:0 11px 0 #171126,0 28px 70px #09051261}
+    .card:before,.card:after{content:"✦";position:absolute;color:#f4a34d;font-size:22px;pointer-events:none}.card:before{top:24px;left:27px;transform:rotate(-13deg)}.card:after{right:28px;bottom:25px;color:#9a7ac6;font-size:17px}
+    .ghost{position:absolute;top:-42px;left:50%;width:76px;height:76px;display:grid;place-items:center;border:3px solid #211936;border-radius:25px 25px 28px 28px;background:#c7f1dc;box-shadow:0 6px 0 #211936;font-size:45px;transform:translateX(-50%) rotate(-7deg);animation:ghost 3.2s ease-in-out infinite}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;margin-bottom:11px;padding:5px 13px;border:2px solid #d9c8f1;border-radius:999px;background:#e9dcff;color:#553d77;font-size:12px;font-weight:900}
+    h1{margin:0;color:var(--ink);font-size:clamp(29px,6vw,39px);font-weight:900;line-height:1.45}h1 span{color:#e9783e}
+    .intro{max-width:410px;margin:10px auto 28px;color:var(--muted);font-size:14px;font-weight:700;line-height:1.9}
+    .field-label{display:block;margin:0 2px 9px;text-align:right;color:#433252;font-size:14px;font-weight:900}
+    .input-wrap{min-height:62px;padding:0 16px;display:flex;align-items:center;gap:11px;border:2px solid #39265d;border-radius:17px;background:#fff;box-shadow:0 5px 0 #d8cde4;transition:.2s}
+    .input-wrap:focus-within{border-color:#e9783e;box-shadow:0 5px 0 #f3c39c,0 0 0 4px #e9783e22;transform:translateY(-1px)}
+    .input-icon{flex:0 0 auto;font-size:23px}
+    input{width:100%;min-width:0;height:56px;padding:0;border:0;outline:0;background:transparent;color:#302044;font:700 14px "Fredoka","Cairo",sans-serif;text-align:start}
+    input::placeholder{color:#a89bad;opacity:1}
+    .hint{margin:12px 2px 19px;color:#897c95;text-align:right;font-size:11px;font-weight:700;line-height:1.8}
+    .submit-button{width:100%;min-height:61px;padding:12px 18px;display:flex;justify-content:center;align-items:center;gap:11px;border:3px solid #211936;border-radius:18px;background:linear-gradient(180deg,#ffad68,var(--orange) 55%,#ed7136);box-shadow:0 6px 0 #211936,0 10px 18px #d5683229;color:#2b1b3d;cursor:pointer;font:900 17px "Cairo",sans-serif;transition:transform .18s,box-shadow .18s,filter .18s}
+    .submit-button:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0 8px 0 #211936,0 13px 22px #d5683233}.submit-button:active{transform:translateY(4px);box-shadow:0 2px 0 #211936}.submit-button:focus-visible{outline:4px solid #9b7ad0;outline-offset:5px}.button-emoji{font-size:22px;line-height:1}
+    .feedback{min-height:25px;margin:17px 0 0;font-size:12px;font-weight:800;line-height:1.8}.feedback:empty{display:none}.feedback.success{color:#28794d}.feedback.error{color:#b53b51}
+    .card-footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:23px;padding-top:18px;border-top:1px dashed #d7c8dc;color:#82748f;font-size:11px;font-weight:800}.footer-ghost{font-size:16px}
+    .tiny-note{margin:24px 0 0;color:#fff6e8a6;text-align:center;font:500 12px "Fredoka","Cairo",sans-serif;letter-spacing:.3px}
+    @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -13px}}@keyframes ghost{0%,100%{translate:0 0;rotate:-7deg}50%{translate:0 -7px;rotate:3deg}}
+    @media(max-width:520px){body{padding:52px 17px 35px}.moon{top:3%;right:-23px;width:85px}.moon:after{width:79px;height:79px}.card{padding:48px 22px 25px;border-radius:27px}.intro{margin-bottom:23px}.bat{top:8%;left:3%}.pumpkin{right:2%;bottom:5%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="moon" aria-hidden="true"></div><div class="scene bat" aria-hidden="true">🦇</div><div class="scene pumpkin" aria-hidden="true">🎃</div><div class="scene star" aria-hidden="true">✦</div>
+  <main class="page">
+    <div class="top-label"><span class="dot"></span> BOTRIX SHOP FINDER <span>✦</span></div>
+    <section class="card" aria-labelledby="page-title">
+      <div class="ghost" aria-hidden="true">👻</div>
+      <div class="eyebrow">🎃 <span>ليلة هالوين كيوت</span> 🎃</div>
+      <h1 id="page-title">افتحي متجر<br><span>الاستريمر المفضل</span></h1>
+      <p class="intro">اكتبي اسم الاستريمر أو الصقي رابط قناته، وإحنا هنوصلّك لمتجره على Botrix ✨</p>
+      <form id="shop-form" novalidate>
+        <label class="field-label" for="channel">اسم الاستريمر أو رابط القناة</label>
+        <div class="input-wrap"><span class="input-icon" aria-hidden="true">🔮</span><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
+        <p class="hint" id="input-hint">ينفع اسم مباشر أو رابط قناة Twitch أو Kick أو YouTube أو رابط متجر Botrix نفسه.</p>
+        <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <div class="card-footer"><span class="footer-ghost" aria-hidden="true">🦇</span><span>المتجر هيتفتح في تاب جديدة</span><span class="footer-ghost" aria-hidden="true">🧡</span></div>
+    </section>
+    <p class="tiny-note">MADE WITH A LITTLE HALLOWEEN MAGIC ✦</p>
+  </main>
+  <script>
+    const form = document.getElementById('shop-form');
+    const input = document.getElementById('channel');
+    const feedback = document.getElementById('feedback');
+
+    function decodePart(value) {
+      try { return decodeURIComponent(value); } catch { return value; }
+    }
+
+    function channelFromValue(value) {
+      const raw = value.trim();
+      if (!raw) return '';
+
+      const isUrl = /^(https?:\/\/|www\.)/i.test(raw) ||
+        /^(twitch\.tv|kick\.com|youtube\.com|m\.youtube\.com|youtu\.be|botrix\.live)(\/|$)/i.test(raw) ||
+        /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(raw);
+
+      if (!isUrl) return raw.replace(/^@+/, '').trim();
+
+      let url;
+      try { url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); }
+      catch { return ''; }
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+
+      const host = url.hostname.toLowerCase().replace(/^www\./, '');
+      const parts = url.pathname.split('/').filter(Boolean).map(decodePart);
+      let channel = '';
+
+      if (host === 'botrix.live' || host.endsWith('.botrix.live')) {
+        channel = (parts[0] || '').toLowerCase() === 'k' ? (parts[1] || '') : (parts[0] || '');
+      } else if (host === 'youtu.be') {
+        channel = parts[0] || '';
+      } else if (host === 'youtube.com' || host.endsWith('.youtube.com')) {
+        if ((parts[0] || '').startsWith('@')) channel = parts[0].slice(1);
+        else if (['channel', 'c', 'user'].includes((parts[0] || '').toLowerCase())) channel = parts[1] || '';
+        else channel = parts[0] || '';
+      } else {
+        const reserved = ['videos', 'clip', 'clips', 'directory', 'downloads', 'settings', 'subscriptions'];
+        channel = parts[0] || '';
+        if (reserved.includes(channel.toLowerCase())) return '';
+      }
+      return channel.replace(/^@+/, '').trim();
+    }
+
+    function setFeedback(message, type) {
+      feedback.textContent = message;
+      feedback.className = 'feedback ' + type;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const channel = channelFromValue(input.value);
+      if (!channel) {
+        setFeedback('اكتبي اسم القناة أو الصقي رابط قناة صحيح الأول 👻', 'error');
+        input.focus();
+        return;
+      }
+
+      const shopUrl = 'https://botrix.live/k/' + encodeURIComponent(channel) + '/shop';
+      const newTab = window.open(shopUrl, '_blank');
+      if (newTab) {
+        newTab.opener = null;
+        setFeedback('تمام! فتحنالك المتجر في تاب جديدة 🎃', 'success');
+      } else {
+        setFeedback('المتصفح منع فتح التاب الجديدة. اسمحي بالنوافذ المنبثقة للموقع وجربي تاني.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
