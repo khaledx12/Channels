@@ -53,8 +53,8 @@
     <section class="card" aria-labelledby="page-title">
       <div class="ghost" aria-hidden="true">👻</div>
       <div class="eyebrow">🎃 <span>ليلة هالوين كيوت</span> 🎃</div>
-      <h1 id="page-title">افتحي متجر<br><span>الاستريمر المفضل</span></h1>
-      <p class="intro">اكتبي اسم الاستريمر أو الصقي رابط قناته، وإحنا هنوصلّك لمتجره على Botrix ✨</p>
+      <h1 id="page-title">افتح متجر<br><span>الاستريمر</span></h1>
+      <p class="intro">اكتب اسم الاستريمر أو الصق رابط قناته، وإحنا هنوصلّك لمتجره على Botrix ✨</p>
       <form id="shop-form" novalidate>
         <label class="field-label" for="channel">اسم الاستريمر أو رابط القناة</label>
         <div class="input-wrap"><button class="input-icon" id="clear-channel" type="button" aria-label="مسح الاسم أو الرابط" title="مسح الاسم أو الرابط" disabled>🔮</button><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
@@ -130,7 +130,7 @@
       event.preventDefault();
       const channel = channelFromValue(input.value);
       if (!channel) {
-        setFeedback('اكتبي اسم القناة أو الصقي رابط قناة صحيح الأول 👻', 'error');
+        setFeedback('اكتب اسم القناة أو الصق رابط قناة صحيح الأول 👻', 'error');
         input.focus();
         return;
       }
