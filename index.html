@@ -39,7 +39,7 @@
     input::placeholder{color:#a89bad;opacity:1}
     .hint{margin:12px 2px 19px;color:#897c95;text-align:right;font-size:11px;font-weight:700;line-height:1.8}
     .submit-button{width:100%;min-height:61px;padding:12px 18px;display:flex;justify-content:center;align-items:center;gap:11px;border:3px solid #211936;border-radius:18px;background:linear-gradient(180deg,#ffad68,var(--orange) 55%,#ed7136);box-shadow:0 6px 0 #211936,0 10px 18px #d5683229;color:#2b1b3d;cursor:pointer;font:900 17px "Cairo",sans-serif;transition:transform .18s,box-shadow .18s,filter .18s}
-    .submit-button:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0 8px 0 #211936,0 13px 22px #d5683233}.submit-button:active{transform:translateY(4px);box-shadow:0 2px 0 #211936}.submit-button:focus-visible{outline:4px solid #9b7ad0;outline-offset:5px}.button-emoji{font-size:22px;line-height:1}
+    .submit-button:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0 8px 0 #211936,0 13px 22px #d5683233}.submit-button:active{transform:translateY(4px);box-shadow:0 2px 0 #211936}.submit-button:focus-visible{outline:4px solid #9b7ad0;outline-offset:5px}.channel-button{margin-top:16px;background:linear-gradient(180deg,#202020,#080808 65%,#000);border-color:#53fc18;box-shadow:0 6px 0 #245f0d,0 10px 18px #53fc1822;color:#53fc18}.channel-button:hover{box-shadow:0 8px 0 #245f0d,0 13px 22px #53fc1833}.channel-button:active{box-shadow:0 2px 0 #245f0d}.channel-button:focus-visible{outline-color:#53fc18}.button-emoji{font-size:22px;line-height:1}
     .feedback{min-height:25px;margin:17px 0 0;font-size:12px;font-weight:800;line-height:1.8}.feedback:empty{display:none}.feedback.success{color:#28794d}.feedback.error{color:#b53b51}
     .card-footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:23px;padding-top:18px;border-top:1px dashed #d7c8dc;color:#82748f;font-size:11px;font-weight:800}.footer-ghost{font-size:16px}
     .tiny-note{margin:24px 0 0;color:#fff6e8a6;text-align:center;font:500 12px "Fredoka","Cairo",sans-serif;letter-spacing:.3px}
@@ -61,10 +61,10 @@
         <label class="field-label" for="channel">اسم الاستريمر أو رابط القناة</label>
         <div class="input-wrap"><button class="input-icon" id="clear-channel" type="button" aria-label="مسح الاسم أو الرابط" title="مسح الاسم أو الرابط" disabled>🔮</button><button class="input-icon copy-icon" id="copy-channel" type="button" aria-label="نسخ اسم الاستريمر" title="نسخ اسم الاستريمر" disabled>📋</button><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
         <p class="hint" id="input-hint">ينفع اسم مباشر أو رابط قناة Twitch أو Kick أو YouTube أو رابط متجر Botrix نفسه.</p>
-        <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>
+        <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>\n        <button class="submit-button channel-button" id="open-channel" type="button"><span class="button-emoji" aria-hidden="true">▶</span><span>يلا نفتح القناة</span><span class="button-emoji" aria-hidden="true">↗</span></button>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
       </form>
-      <div class="card-footer"><span class="footer-ghost" aria-hidden="true">🦇</span><span>المتجر هيتفتح في تاب جديدة</span><span class="footer-ghost" aria-hidden="true">🧡</span></div>
+      <div class="card-footer"><span class="footer-ghost" aria-hidden="true">🦇</span><span>كل زرار هيفتح في تاب جديدة</span><span class="footer-ghost" aria-hidden="true">🧡</span></div>
     </section>
     <p class="tiny-note">MADE WITH A LITTLE HALLOWEEN MAGIC ✦</p>
   </main>
@@ -73,7 +73,7 @@
     const input = document.getElementById('channel');
     const feedback = document.getElementById('feedback');
     const clearButton = document.getElementById('clear-channel');
-    const copyButton = document.getElementById('copy-channel');
+    const copyButton = document.getElementById('copy-channel');\n    const openChannelButton = document.getElementById('open-channel');
 
     function updateInputButtons() {
       const empty = input.value.trim().length === 0;
@@ -140,7 +140,7 @@
         /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(raw);
     }
 
-    copyButton.addEventListener('click', async function () {
+    function channelTargetFromValue(value) {\n      const raw = value.trim();\n      if (!raw) return '';\n\n      if (isChannelUrl(raw)) {\n        let url;\n        try { url = new URL(/^https?:\\/\\//i.test(raw) ? raw : 'https://' + raw); }\n        catch { return ''; }\n        if (!['http:', 'https:'].includes(url.protocol)) return '';\n\n        // A Botrix shop link identifies the streamer, but it is not the stream channel itself.\n        if (url.hostname.toLowerCase().replace(/^www\\./, '') === 'botrix.live') {\n          const name = channelFromValue(raw);\n          return name ? 'https://kick.com/' + encodeURIComponent(name) : '';\n        }\n        return url.href;\n      }\n\n      const channel = channelFromValue(raw);\n      return channel ? 'https://kick.com/' + encodeURIComponent(channel) : '';\n    }\n\n    openChannelButton.addEventListener('click', function () {\n      const channelUrl = channelTargetFromValue(input.value);\n      if (!channelUrl) {\n        setFeedback('اكتبي اسم القناة أو رابط قناة صحيح الأول 👻', 'error');\n        input.focus();\n        return;\n      }\n\n      const newTab = window.open(channelUrl, '_blank');\n      if (newTab) {\n        newTab.opener = null;\n        setFeedback('تمام! فتحنالك القناة في تاب جديدة 💚', 'success');\n      } else {\n        setFeedback('المتصفح منع فتح التاب الجديدة. اسمحي بالنوافذ المنبثقة للموقع وجربي تاني.', 'error');\n      }\n    });\n\n    copyButton.addEventListener('click', async function () {
       const raw = input.value.trim();
       if (!raw) return;
 
