@@ -33,6 +33,8 @@
     .input-icon:hover:not(:disabled){background:#e8d8ff;transform:scale(1.06)}
     .input-icon:disabled{opacity:.35;cursor:default}
     .input-icon:focus-visible{outline:3px solid #9b7ad0;outline-offset:2px}
+    .copy-icon{border-color:#c8d9f0;background:#eff5ff;color:#405b86}
+    .copy-icon:hover:not(:disabled){background:#e1ecff}
     input{width:100%;min-width:0;height:56px;padding:0;border:0;outline:0;background:transparent;color:#302044;font:700 14px "Fredoka","Cairo",sans-serif;text-align:start}
     input::placeholder{color:#a89bad;opacity:1}
     .hint{margin:12px 2px 19px;color:#897c95;text-align:right;font-size:11px;font-weight:700;line-height:1.8}
@@ -57,7 +59,7 @@
       <p class="intro">اكتب اسم الاستريمر أو الصق رابط قناته، وإحنا هنوصلّك لمتجره على Botrix ✨</p>
       <form id="shop-form" novalidate>
         <label class="field-label" for="channel">اسم الاستريمر أو رابط القناة</label>
-        <div class="input-wrap"><button class="input-icon" id="clear-channel" type="button" aria-label="مسح الاسم أو الرابط" title="مسح الاسم أو الرابط" disabled>🔮</button><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
+        <div class="input-wrap"><button class="input-icon" id="clear-channel" type="button" aria-label="مسح الاسم أو الرابط" title="مسح الاسم أو الرابط" disabled>🔮</button><button class="input-icon copy-icon" id="copy-channel" type="button" aria-label="نسخ اسم الاستريمر" title="نسخ اسم الاستريمر" disabled>📋</button><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
         <p class="hint" id="input-hint">ينفع اسم مباشر أو رابط قناة Twitch أو Kick أو YouTube أو رابط متجر Botrix نفسه.</p>
         <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
@@ -71,12 +73,17 @@
     const input = document.getElementById('channel');
     const feedback = document.getElementById('feedback');
     const clearButton = document.getElementById('clear-channel');
+    const copyButton = document.getElementById('copy-channel');
 
-    function updateClearButton() { clearButton.disabled = input.value.length === 0; }
-    input.addEventListener('input', updateClearButton);
+    function updateInputButtons() {
+      const empty = input.value.trim().length === 0;
+      clearButton.disabled = empty;
+      copyButton.disabled = empty;
+    }
+    input.addEventListener('input', updateInputButtons);
     clearButton.addEventListener('click', function () {
       input.value = '';
-      updateClearButton();
+      updateInputButtons();
       feedback.textContent = '';
       feedback.className = 'feedback';
       input.focus();
@@ -125,6 +132,47 @@
       feedback.textContent = message;
       feedback.className = 'feedback ' + type;
     }
+
+    function isChannelUrl(value) {
+      const raw = value.trim();
+      return /^(https?:\/\/|www\.)/i.test(raw) ||
+        /^(twitch\.tv|kick\.com|youtube\.com|m\.youtube\.com|youtu\.be|botrix\.live)(\/|$)/i.test(raw) ||
+        /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(raw);
+    }
+
+    copyButton.addEventListener('click', async function () {
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      // Extract the channel name from links; preserve a name typed directly.
+      const streamerName = isChannelUrl(raw) ? channelFromValue(raw) : raw;
+      if (!streamerName) {
+        setFeedback('مش قادر أستخرج اسم القناة من الرابط ده. راجع الرابط وجرب تاني.', 'error');
+        input.focus();
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(streamerName);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = streamerName;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'fixed';
+          temporaryInput.style.opacity = '0';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Clipboard copy was not available');
+        }
+        setFeedback('تم نسخ اسم الاستريمر: ' + streamerName + ' 📋', 'success');
+      } catch (error) {
+        setFeedback('المتصفح منع النسخ. اسمح للموقع بالوصول للحافظة وجرب تاني.', 'error');
+      }
+      input.focus();
+    });
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
