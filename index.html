@@ -61,7 +61,8 @@
         <label class="field-label" for="channel">اسم الاستريمر أو رابط القناة</label>
         <div class="input-wrap"><button class="input-icon" id="clear-channel" type="button" aria-label="مسح الاسم أو الرابط" title="مسح الاسم أو الرابط" disabled>🔮</button><button class="input-icon copy-icon" id="copy-channel" type="button" aria-label="نسخ اسم الاستريمر" title="نسخ اسم الاستريمر" disabled>📋</button><input id="channel" name="channel" type="text" dir="auto" placeholder="@streamer أو https://kick.com/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-hint feedback" required></div>
         <p class="hint" id="input-hint">ينفع اسم مباشر أو رابط قناة Twitch أو Kick أو YouTube أو رابط متجر Botrix نفسه.</p>
-        <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>\n        <button class="submit-button channel-button" id="open-channel" type="button"><span class="button-emoji" aria-hidden="true">▶</span><span>يلا نفتح القناة</span><span class="button-emoji" aria-hidden="true">↗</span></button>
+        <button class="submit-button" type="submit"><span class="button-emoji" aria-hidden="true">🪄</span><span>يلا نفتح المتجر!</span><span class="button-emoji" aria-hidden="true">🛍️</span></button>
+        <button class="submit-button channel-button" id="open-channel" type="button"><span class="button-emoji" aria-hidden="true">▶</span><span>يلا نفتح القناة</span><span class="button-emoji" aria-hidden="true">↗</span></button>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
       </form>
       <div class="card-footer"><span class="footer-ghost" aria-hidden="true">🦇</span><span>كل زرار هيفتح في تاب جديدة</span><span class="footer-ghost" aria-hidden="true">🧡</span></div>
@@ -73,7 +74,8 @@
     const input = document.getElementById('channel');
     const feedback = document.getElementById('feedback');
     const clearButton = document.getElementById('clear-channel');
-    const copyButton = document.getElementById('copy-channel');\n    const openChannelButton = document.getElementById('open-channel');
+    const copyButton = document.getElementById('copy-channel');
+    const openChannelButton = document.getElementById('open-channel');
 
     function updateInputButtons() {
       const empty = input.value.trim().length === 0;
@@ -140,7 +142,50 @@
         /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(raw);
     }
 
-    function channelTargetFromValue(value) {\n      const raw = value.trim();\n      if (!raw) return '';\n\n      if (isChannelUrl(raw)) {\n        let url;\n        try { url = new URL(/^https?:\\/\\//i.test(raw) ? raw : 'https://' + raw); }\n        catch { return ''; }\n        if (!['http:', 'https:'].includes(url.protocol)) return '';\n\n        // A Botrix shop link identifies the streamer, but it is not the stream channel itself.\n        if (url.hostname.toLowerCase().replace(/^www\\./, '') === 'botrix.live') {\n          const name = channelFromValue(raw);\n          return name ? 'https://kick.com/' + encodeURIComponent(name) : '';\n        }\n        return url.href;\n      }\n\n      const channel = channelFromValue(raw);\n      return channel ? 'https://kick.com/' + encodeURIComponent(channel) : '';\n    }\n\n    openChannelButton.addEventListener('click', function () {\n      const channelUrl = channelTargetFromValue(input.value);\n      if (!channelUrl) {\n        setFeedback('اكتبي اسم القناة أو رابط قناة صحيح الأول 👻', 'error');\n        input.focus();\n        return;\n      }\n\n      const newTab = window.open(channelUrl, '_blank');\n      if (newTab) {\n        newTab.opener = null;\n        setFeedback('تمام! فتحنالك القناة في تاب جديدة 💚', 'success');\n      } else {\n        setFeedback('المتصفح منع فتح التاب الجديدة. اسمحي بالنوافذ المنبثقة للموقع وجربي تاني.', 'error');\n      }\n    });\n\n    copyButton.addEventListener('click', async function () {
+    function channelTargetFromValue(value) {
+      const raw = value.trim();
+      if (!raw) return '';
+
+      if (isChannelUrl(raw)) {
+        const normalized = raw.toLowerCase();
+        let url;
+        try {
+          url = new URL(normalized.startsWith('http://') || normalized.startsWith('https://') ? raw : 'https://' + raw);
+        } catch {
+          return '';
+        }
+        if (!['http:', 'https:'].includes(url.protocol)) return '';
+
+        // Botrix shop URLs identify the streamer, not the live channel URL.
+        if (url.hostname.toLowerCase().replace(/^www\./, '') === 'botrix.live') {
+          const name = channelFromValue(raw);
+          return name ? 'https://kick.com/' + encodeURIComponent(name) : '';
+        }
+        return url.href;
+      }
+
+      const channel = channelFromValue(raw);
+      return channel ? 'https://kick.com/' + encodeURIComponent(channel) : '';
+    }
+
+    openChannelButton.addEventListener('click', function () {
+      const channelUrl = channelTargetFromValue(input.value);
+      if (!channelUrl) {
+        setFeedback('اكتبي اسم القناة أو رابط قناة صحيح الأول 👻', 'error');
+        input.focus();
+        return;
+      }
+
+      const newTab = window.open(channelUrl, '_blank');
+      if (newTab) {
+        newTab.opener = null;
+        setFeedback('تمام! فتحنالك القناة في تاب جديدة 💚', 'success');
+      } else {
+        setFeedback('المتصفح منع فتح التاب الجديدة. اسمحي بالنوافذ المنبثقة للموقع وجربي تاني.', 'error');
+      }
+    });
+
+    copyButton.addEventListener('click', async function () {
       const raw = input.value.trim();
       if (!raw) return;
 
