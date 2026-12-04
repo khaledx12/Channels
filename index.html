@@ -11,6 +11,7 @@
   <style>
     :root{--ink:#302044;--cream:#fff6e8;--orange:#ff914d;--purple:#39265d;--muted:#81738e}
     *{box-sizing:border-box}
+    html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{touch-action:pan-x pan-y;overflow-y:hidden}
     body{min-height:100vh;min-height:100svh;margin:0;padding:34px 18px;display:grid;place-items:center;position:relative;isolation:isolate;overflow-x:hidden;color:var(--cream);background:radial-gradient(ellipse at 15% 15%,#7451a555,transparent 34%),radial-gradient(ellipse at 88% 78%,#ff844a28,transparent 30%),linear-gradient(145deg,#30214c,#211936 48%,#171126);font-family:"Cairo",sans-serif}
     body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.4;background-image:radial-gradient(circle,#fff1c9 1px,transparent 1.8px),radial-gradient(circle,#d5bdff 1px,transparent 1.8px);background-size:83px 83px,127px 127px;background-position:8px 17px,43px 69px}
     .moon{position:fixed;z-index:-1;top:7%;right:10%;width:116px;aspect-ratio:1;border-radius:50%;background:#fff0bd;box-shadow:0 0 55px #ffe6a644}
